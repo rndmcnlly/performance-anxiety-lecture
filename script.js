@@ -1,9 +1,9 @@
 const N = 4096;
-const array = new Array(N*N).fill(0);
 const buffer = new Uint8Array(N*N);
 
+
 const methods = {
-	methodA() {
+  methodA() {
   	let total = 0;
     for (let i = 0; i < N; i++) {
     	for(let j = 0; j < N; j++) {
@@ -43,6 +43,13 @@ const methods = {
     }
     return total;
   },
+  methodE2() {
+  	let total = 0;
+    for (let i = 0; i < buffer.length; i+=4) {
+      total += buffer[i] + buffer[i+1] +buffer[i+2];
+    }
+    return total;
+  },
   methodF() {
   	let total = 0;
     for (const item of buffer) {
@@ -73,7 +80,7 @@ for(const [name, method] of Object.entries(methods)) {
   const duration = time(method); // save the second run's duration
   
   const result = document.createElement("p")
-  result.innerHTML = `${name}: ${duration.toFixed(2)} ms (${(1000*N*N/duration).toExponential(2)} eps)`;
+  result.innerHTML = `${name.replace("method","")}: ${duration.toFixed(2)} ms (${(1000*N*N/duration).toExponential(1)} eps)`;
   resultsContainer.append(result);
 }
 
