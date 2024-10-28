@@ -1,13 +1,3 @@
-import {compileString} from "https://cdn.jsdelivr.net/npm/assemblyscript@latest/dist/sdk.js";
-
-const source = `
-    export function add(a: i32, b: i32): i32 {
-        return a + b;
-    }
-`;
-window.asc = compileString;
-console.log(compileString);
-
 const N = 4096;
 const buffer = new Uint8Array(N*N);
 
@@ -70,6 +60,14 @@ function time(method) {
 }
 
 
+const url = "https://cdn.glitch.global/628a41ef-7221-43c0-88e7-c0bb08c404c4/methodG.wasm?v=1730140389796";
+const {module, instance} = await WebAssembly.instantiateStreaming(await fetch(url));
+instance.exports.memory.grow(N*N/65535);
+methods.methodG = function() {
+  return instance.exports.methodG(0,N*N);
+}
+methods.methodG();
+console.log(instance);
 
 const resultsContainer = document.querySelector("#resultsContainer");
 
