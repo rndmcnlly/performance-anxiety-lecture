@@ -1,3 +1,14 @@
+import asc from "https://cdn.jsdelivr.net/npm/assemblyscript@0.27.30/+esm";
+console.log(asc);
+window.asc = asc;
+
+const source = `
+    export function add(a: i32, b: i32): i32 {
+        return a + b;
+    }
+`;
+console.log(asc.parse(source));
+
 const N = 4096;
 const buffer = new Uint8Array(N*N);
 
@@ -12,7 +23,7 @@ const methods = {
     }
     return total;
   },
-  methodB() {
+  _methodB() {
   	let total = 0;
     for (let i = 0; i < N; i++) {
     	for(let j = 0; j < N; j++) {
@@ -21,14 +32,14 @@ const methods = {
     }
     return total;
   },
-  methodC() {
+  _methodC() {
   	let total = 0;
     for (let i = 0; i < N*N; i++) {
       total += buffer[i];
     }
     return total;
   },
-  methodD() {
+  _methodD() {
   	let total = 0;
     const limit = N*N;
     for (let i = 0; i < limit; i++) {
@@ -36,21 +47,14 @@ const methods = {
     }
     return total;
   },
-  methodE() {
+  _methodE() {
   	let total = 0;
     for (let i = 0; i < buffer.length; i++) {
       total += buffer[i];
     }
     return total;
   },
-  methodE2() {
-  	let total = 0;
-    for (let i = 0; i < buffer.length; i+=4) {
-      total += buffer[i] + buffer[i+1] +buffer[i+2];
-    }
-    return total;
-  },
-  methodF() {
+  _methodF() {
   	let total = 0;
     for (const item of buffer) {
       total += item;
