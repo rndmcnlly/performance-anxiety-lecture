@@ -1,0 +1,79 @@
+<html>
+  <body>
+    Look at the browser console for details.
+    <script>
+function time(f) {
+	f();
+	const tick = performance.now();
+  f();
+  const tock = performance.now();
+  return tock - tick;
+}
+
+const N = 1024*1024;
+
+const particles = [];
+for (let i = 0; i < N; i++) {
+	particles.push({pos: {x: Math.random(), y: Math.random()}, vel: {x: Math.random(), y: Math.random()}, bounces: 0});
+}
+
+const updateFunctions = [
+	function addGravity(p) {
+  	p.vel.y -= 1;
+  },
+  function addVelocity(p) {
+  	p.pos.x += p.vel.x;
+    p.pos.y += p.vel.y;
+  },
+  function bounce(p) {
+  	if (p.pos.y < 0) {
+    	p.pos.y *= -1;
+      p.vel.y *= -1;
+      p.bounces += 1;
+    }
+  },
+  function applyDrag(p) {
+  	const k = 0.99;
+  	p.vel.x *= k;
+    p.vel.y *= k;
+  }
+  
+];
+
+
+console.log(time(() => {
+	for(let i = 0; i < N; i++) {
+  	const p = particles[i];
+  	for(const f of updateFunctions) {
+    	f(p);
+    }
+  }
+}));
+
+console.log(time(() => {
+	for(const f of updateFunctions) {
+  	for(let i = 0; i < N; i++) {
+  	const p = particles[i];
+    	f(p);
+    }
+  }
+}));
+
+
+/*
+const fusedBody = updateFunctions.map(f => f.toString().split("\n").slice(1,-1)).flat().join("\n");
+const fusedFunction = new Function(['p'], fusedBody);
+
+console.log(fusedFunction);
+
+console.log(time(() => {
+	for(let i = 0; i < N; i++) {
+    const p = particles[i];
+  	fusedFunction(p);
+  }
+}));
+*/
+
+      </script>
+  </body>
+

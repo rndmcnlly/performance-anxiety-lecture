@@ -60,14 +60,20 @@ function time(method) {
 }
 
 
-const url = "https://cdn.glitch.global/628a41ef-7221-43c0-88e7-c0bb08c404c4/methodG.wasm?v=1730140389796";
-const {module, instance} = await WebAssembly.instantiateStreaming(await fetch(url));
-instance.exports.memory.grow(N*N/65535);
-methods.methodG = function() {
-  return instance.exports.methodG(0,N*N);
+async function loadWebAssemblyMethodG(url) {
+  const {module, instance} = await WebAssembly.instantiateStreaming(await fetch(url));
+  instance.exports.memory.grow(N*N/65535);
+  return function() {
+    // we aren't copying from `buffer` to wasm memory because, in a wasm-native design
+    // we'd probably be keeping this all in wasm memory in the first place
+    instance.exports.methodG(0,N*N);
+  }
 }
-methods.methodG();
-console.log(instance);
+
+//methods.methodG = await loadWebAssemblyMethodG("https://cdn.glitch.global/628a41ef-7221-43c0-88e7-c0bb08c404c4/methodG.wasm?v=1730140389796");
+//methods.methodGO3 = await loadWebAssemblyMethodG("https://cdn.glitch.global/628a41ef-7221-43c0-88e7-c0bb08c404c4/methodG-O3.wasm?v=1730141168262");
+
+
 
 const resultsContainer = document.querySelector("#resultsContainer");
 
