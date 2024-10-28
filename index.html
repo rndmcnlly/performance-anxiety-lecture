@@ -9,7 +9,7 @@
       const buffer = new Uint8Array(N * N);
 
       const methods = {
-        _methodA() {
+        methodA() {
           let total = 0;
           for (let i = 0; i < N; i++) {
             for (let j = 0; j < N; j++) {
@@ -17,19 +17,8 @@
             }
           }
           return total;
-        },
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        _methodB() {
+        }, 
+        methodB() {
           let total = 0;
           for (let i = 0; i < N; i++) {
             for (let j = 0; j < N; j++) {
@@ -38,16 +27,6 @@
           }
           return total;
         },
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
         _methodC() {
           let total = 0;
           for (let i = 0; i < N * N; i++) {
