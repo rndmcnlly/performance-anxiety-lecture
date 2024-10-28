@@ -1,13 +1,12 @@
-import asc from "https://cdn.jsdelivr.net/npm/assemblyscript@0.27.30/+esm";
-console.log(asc);
-window.asc = asc;
+import * as asc from "https://cdn.jsdelivr.net/npm/assemblyscript@0.27.30/+esm";
 
 const source = `
     export function add(a: i32, b: i32): i32 {
         return a + b;
     }
 `;
-console.log(asc.parse(source));
+window.asc = asc;
+console.log(asc);
 
 const N = 4096;
 const buffer = new Uint8Array(N*N);
