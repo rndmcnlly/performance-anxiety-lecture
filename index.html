@@ -77,25 +77,34 @@
         };
       }
 
-      methods.methodG = await loadWebAssemblyMethodG("https://cdn.glitch.global/628a41ef-7221-43c0-88e7-c0bb08c404c4/methodG.wasm?v=1730140389796");
-      methods.methodGO3 = await loadWebAssemblyMethodG("https://cdn.glitch.global/628a41ef-7221-43c0-88e7-c0bb08c404c4/methodG-O3.wasm?v=1730141168262");
+      methods.methodG = await loadWebAssemblyMethodG("methodG.wasm");
+      methods.methodGO3 = await loadWebAssemblyMethodG("methodGO3.wasm");
 
       const resultsContainer = document.querySelector("#resultsContainer");
 
-      for (const [name, method] of Object.entries(methods)) {
-        if (name.startsWith("_")) {
-          continue; // ignored disabled methods for live demo
+      async function demo() {
+        for (const [name, method] of Object.entries(methods)) {
+          if (name.startsWith("_")) {
+            continue; // ignored disabled methods for live demo
+          }
+
+          time(method); // run it once as warm up and throw away time
+          const duration = time(method); // save the second run's duration
+
+          const result = document.createElement("p");
+          result.innerHTML = `${name.replace("method", "")}: ${duration.toFixed(
+            2
+          )} ms (${((1000 * N * N) / duration).toExponential(1)} eps)`;
+          result.innerHTML += `<br/><progress style="width: ${4*duration}px;" value="1"></progress>`;
+          resultsContainer.append(result);
+
+          // delay to allow incremental rendering
+          await new Promise((resolve) => requestAnimationFrame(resolve));
         }
-
-        time(method); // run it once as warm up and throw away time
-        const duration = time(method); // save the second run's duration
-
-        const result = document.createElement("p");
-        result.innerHTML = `${name.replace("method", "")}: ${duration.toFixed(
-          2
-        )} ms (${((1000 * N * N) / duration).toExponential(1)} eps)`;
-        resultsContainer.append(result);
-      }
+        resultsContainer.append(document.createElement("hr"));
+        resultsContainer.innerHTML += `(smaller bars are better: less time taken)`;
+    }
+    demo();
     </script>
   </body>
 </html>
